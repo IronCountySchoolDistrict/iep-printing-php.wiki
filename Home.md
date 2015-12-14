@@ -1,3 +1,3 @@
-### Welcome to the iep-printing-php wiki!
+### Welcome to the iep-printing-php wiki (work in progress)!
 
 Here you'll find everything you need to get your iep-printing service set up and running.
