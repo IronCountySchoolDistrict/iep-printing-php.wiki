@@ -2,4 +2,4 @@
 
 Here you'll find everything you need to get your iep-printing service set up and running.
 
-- [About the project]()
+- [About the project](https://github.com/IronCountySchoolDistrict/iep-printing-php/wiki/About)
