@@ -1,11 +1,16 @@
 ## About this project
 
-#### Why is this here?
-*Storytime!* In order to service special needs students in the Iron County School District, teachers were originally utilizing a piece of software named IEP Pro which allowed teachers to create and manage IEP's for special needs kids. All was fine and good until the founder and creator of IEP Pro passed away. All of his knowledge and passwords died with him and so began the exodus of all IEP Pro clients in search of a different solution. Other IEP solutions in the marketplace were quite expensive and would take a huge chunk out of the Special Education budget and a combination of factors led to the idea that Iron County, working with Washington County, could create their own solution which would be more tailored to their specific needs as well as saving some extra room in the budget for other important things! 
-
-##### Why do you call it iep-printing-php?
-The reason why printing has such a large emphasis in this project is because of the circumstances in which the idea of creating our very own solution ever became a possibility. Around the time that IEP Pro was set to go away, our tech team had come across a PowerSchool plugin piece of software called ["FormBuilder" by AccelaSchool](http://www.accelaschool.com/formbuilder). We saw FormBuilder as a possible solution because we could recreate all the different forms and collect the same data that we had with IEP Pro. The only downfall of this was that it's printing feature had something left to be desired. Printing is essential in order to stay compliant with State audits as signature from IEP students' parents can not be stored digitally. Also, IEP meetings that take place would often be accompanied by printed forms that teachers would show to parents and they would often work through them together when developing an individualized education plan for their kid.
-So FormBuilder became the data collector and the iep-printing-php became a printing service that allowed that data to be printed in a desirable fashion on PDFs. All the code is written in the PHP language hence Printing for IEPs written in PHP a.k.a. iep-printing-php.
-
 #### What does this do?
-Since all the data is collected with the PowerSchool plugin FormBuilder, our own PowerSchool plugin iep-printing takes that data for a form and sends it to this iep-printing-php service. From there, iep-printing-php will put the data where it belongs inside a pdf document and give the result back to PowerSchool.
+This is a PHP service half of the project that tracks IEPs for students and the data associated with that IEP. Forms are filled out in PowerSchool through a plugin called FormBuilder by AcellaSchool. This application allows printing of the filled out forms to PDFs.
+
+#### Why is this here?
+There are many solutions to managing IEPs provided to school districts. However, they come with at a steep price point costing school districts valuable resources that could otherwise be used elsewhere. Therefore, Iron County School District decided to build their own IEP system to manage their IEPs.
+
+##### Evolution of the project.
+This project began as just printing portion of the IEP project and the only functionality it could do was fill PDFs with data and give it back for SpEd teachers to download and print. A few problems that this caused is that PDFs are not flexible. PDF form fields are only a certain size and predicting the amount of data to fill a textarea for example was not feasible. Some text would wind up too large or too small and some text would get cut off. The PDF would be created in one font and the data could only be filled in another font. Overall the look of the resulting PDFs was not professional however compliant to the state standards.
+
+Another looming problem is that FormBuilder alone did not have the functionality to rollover all IEP forms so you could start a new IEP. It became expedient that we create a way to be able to start and stop IEPs based on circumstances and print forms for both passed and present IEPs.
+
+To overcome the printing woes, instead of using the fillable PDF files to fill in data we now are switching over to building HTML documents that mimic the forms' layouts. This method is much more flexible. Large bodies of text can be filled in dynamically and force new pages if they are needed. The HTML is converted to an PDF file and the result is given back to the SpEd teacher to print. This resulted in consistent fonts and font size between forms and an easier to follow flow -- overall professional.
+
+Instead of using FormBuilder's workflow of filling out forms we created a new custom page within PowerSchool that acts as the gateway to doing all things IEP called the "IEP Management" page. You can select passed, present, and future IEPs. Mark one as active and fill out forms for anticipated future IEPs.
