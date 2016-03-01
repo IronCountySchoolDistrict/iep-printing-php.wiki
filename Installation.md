@@ -1,6 +1,6 @@
 ## Installation
 
-#### Server requirements
+#### <a name="server-requirements"></a> Server requirements
 - Apache2 or Nginx
 - PHP 7.0+
 - [Oracle Database InstantClient 12c](http://www.oracle.com/technetwork/database/features/instant-client/index-097480.html)
@@ -11,7 +11,7 @@
 - alien (to install .rpm packages)
 - curl
 
-#### Fresh Server (assuming Ubuntu)
+#### <a name="fresh"></a> Fresh Server (assuming Ubuntu)
 
 ```bash
 # install apache
@@ -24,7 +24,7 @@ sudo apt-get update
 sudo apt-get install php7.0
 
 # install misc needed packages
-sudo apt-get install php7.0-dev alien pdftk git curl
+sudo apt-get install php7.0-dev php7.0-mcrypt php7.0-mbstring php7.0-xml alien pdftk git curl libaio1
 
 # install composer
 curl -sS https://getcomposer.org/installer | php
@@ -37,7 +37,7 @@ sudo dpkg -i --force-depends *.deb
 sudo apt-get install -f
 ```
 
-#### Oracle InstantClient
+#### <a name="oracle-instantclient"></a> Oracle InstantClient
 
 Head to [oracle's site](http://www.oracle.com/technetwork/topics/linuxx86-64soft-092277.html) and download the rpm packages `Instant Client Package - Basic` and `Instant Client Package - SDK`.
 
@@ -61,7 +61,7 @@ sudo sed -i "/Use with Oracle Database 12c Instant Client/aextension=oci8.so" /e
 sudo service apache2 restart
 ```
 
-#### Install iep-printing-php
+#### <a name="clone"></a> Install iep-printing-php
 
 ```bash
 cd /var/www
